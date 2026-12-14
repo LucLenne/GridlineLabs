@@ -9,7 +9,7 @@ export const SITE = {
   tagline: 'Modular Unreal Engine 5 architecture for game feel, systems & narrative tooling.',
   description:
     'Gridline Labs builds production-ready Unreal Engine 5 C++ plugins engineered for AA/AAA teams and disciplined indie studios. Clean DataTable-first workflows, zero bloat, and clear documentation.',
-  email: 'contact@gridlinelabs.dev',
+  email: 'gridlinelabs@outlook.com',
   discordUrl: 'https://discord.com/',
   fabPublisherUrl: 'https://www.fab.com/',
   githubRepoUrl: 'https://github.com/LucLenne/GridlineLabs',

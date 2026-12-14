@@ -44,8 +44,8 @@ export const PLUGINS: PluginItem[] = [
     engineSupport: 'Unreal Engine 5.9+',
     platforms: 'Windows, Mac, Linux, Consoles',
     pricing: {
-      personal: '$14.99',
-      professional: '$49.99'
+      personal: '$17',
+      professional: '$48'
     },
     tagline:
       'Tag-driven DataTable router that decouples gameplay code from audio, VFX, haptics, camera shakes, and custom Blueprints.',
