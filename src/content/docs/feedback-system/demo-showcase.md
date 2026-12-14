@@ -18,7 +18,7 @@ Because the demo assets live inside the plugin's own `Content` folder (`Plugins/
 3. Navigate to **`Plugins → Feedback System Content → Demo`**.
 4. Open **`L_FeedbackShowcase`** and inspect **`DT_Feedback_Demo`**.
 
-> **Opening in a Blank Project:** When testing inside a brand-new UE 5.9 project, make sure **`PhysicalSurfaces`** in *Project Settings → Physics* defines `SurfaceType1 = Wood`, `SurfaceType2 = Metal`, and `SurfaceType3 = Snow`, and that `Feedback.Demo.*` GameplayTags are registered in *Project Settings → Gameplay Tags* (already configured if you inspect the included sample config).
+> **Opening in a Blank Project:** When testing inside a brand-new UE 5.7+ project, make sure **`PhysicalSurfaces`** in *Project Settings → Physics* defines `SurfaceType1 = Wood`, `SurfaceType2 = Metal`, and `SurfaceType3 = Snow`, and that `Feedback.Demo.*` GameplayTags are registered in *Project Settings → Gameplay Tags* (already configured if you inspect the included sample config).
 
 ## 2. Demo Controls (PIE)
 

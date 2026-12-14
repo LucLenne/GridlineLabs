@@ -11,7 +11,7 @@ All notable versions and feature milestones for **Feedback System** are tracked 
 
 ## Version 1.0.0 — Initial Fab Release
 
-**Target Engine:** Unreal Engine 5.9+
+**Target Engine:** Unreal Engine 5.7+
 
 ### Core Runtime Architecture
 

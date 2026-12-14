@@ -11,7 +11,7 @@ Before adopting **Feedback System** on your production branch, please review the
 
 ## Technical Specifications
 
-- **Engine Compatibility**: Built and verified against **Unreal Engine 5.9+**.
+- **Engine Compatibility**: Built and verified against **Unreal Engine 5.7+** (verified on 5.7.4, 5.8, and 5.9).
 - **Runtime Dependencies**: Pure C++ using built-in Unreal modules only (`Core`, `Engine`, `GameplayTags`, `Niagara`). Zero external SDK dependencies.
 - **Target Platforms**: Windows, macOS, Linux, and console targets supported by Unreal Engine's native audio, haptics, and `InputDeviceProperty` APIs.
 - **Packaging**: Feedback DataTables are discovered automatically at runtime and explicitly included in package cooking (`OnModifyCook`), requiring no manual asset registry list in Project Settings.
@@ -39,9 +39,9 @@ DataTable pickers and `UFeedbackBlueprintLibrary` inputs filter GameplayTags usi
 - Engine clutter (`EnhancedInput`, `Niagara`, `Test`, etc.) stays hidden automatically.
 - Existing GameplayTags outside `Feedback.*` will not show up in Feedback pickers unless placed under the `Feedback` root hierarchy.
 
-### 4. Unreal Engine 5.9+ Baseline
+### 4. Unreal Engine 5.7+ Baseline
 
-The plugin targets Unreal Engine 5.9 C++ headers and asset tooling APIs. Backporting to older UE 5.x releases is not officially supported.
+The plugin targets Unreal Engine 5.7+ C++ headers and asset tooling APIs. Backporting to older UE 5.x releases is not officially supported.
 
 ---
 

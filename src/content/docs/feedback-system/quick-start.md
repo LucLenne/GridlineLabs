@@ -7,7 +7,7 @@ order: 2
 updated: 2026-12-13
 ---
 
-Follow these four steps to integrate **Feedback System** into an existing Unreal Engine 5.9+ project.
+Follow these four steps to integrate **Feedback System** into an existing Unreal Engine 5.7+ project.
 
 ## 1. Enable the Plugin
 

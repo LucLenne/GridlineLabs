@@ -41,7 +41,7 @@ export const PLUGINS: PluginItem[] = [
     category: 'Game Feel & Audio-Visual Routing',
     status: 'Available on Fab',
     version: '1.0.0',
-    engineSupport: 'Unreal Engine 5.9+',
+    engineSupport: 'Unreal Engine 5.7+',
     platforms: 'Windows, Mac, Linux, Consoles',
     pricing: {
       personal: '$17',
@@ -98,7 +98,7 @@ export const PLUGINS: PluginItem[] = [
       }
     ],
     specs: [
-      { label: 'Supported Engine', value: 'Unreal Engine 5.9+' },
+      { label: 'Supported Engine', value: 'Unreal Engine 5.7+ (5.7, 5.8, 5.9)' },
       { label: 'Core Dependencies', value: 'Core, Engine, GameplayTags, Niagara (Engine built-ins only)' },
       { label: 'Asset Loading', value: 'Async TSoftObjectPtr via StreamableManager + LRU runtime safety' },
       { label: 'Anti-Spam Guard', value: 'Configurable cooldown per tag (default 0.03s)' },
@@ -109,7 +109,7 @@ export const PLUGINS: PluginItem[] = [
       'Client/local execution only: there is no built-in network replication or RPC dispatch. Trigger feedbacks inside your own Multicast/Client RPCs, AnimNotifies, or GameplayAbility hooks.',
       'Native Unreal Audio / MetaSounds only: Wwise and FMOD are not integrated natively out of the box (though you can drive third-party audio via custom FeedbackActorClass Blueprints or ListenForFeedbackTag).',
       'Tag filtering convention: All Feedback DataTable pickers filter under the Feedback.* root tag to keep Content Browser and Blueprint pickers focused.',
-      'Built for Unreal Engine 5.9+: Earlier UE 5.x releases are not officially supported without backporting API adjustments.'
+      'Built for Unreal Engine 5.7+: Earlier UE 5.x releases (5.0–5.6) are not officially supported without backporting API adjustments.'
     ]
   },
   {

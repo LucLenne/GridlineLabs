@@ -7,7 +7,7 @@ order: 1
 updated: 2026-12-13
 ---
 
-**Feedback System** is a lightweight, DataTable-driven Unreal Engine 5.9+ routing plugin built around a simple production rule:
+**Feedback System** is a lightweight, DataTable-driven Unreal Engine 5.7+ routing plugin built around a simple production rule:
 
 > **The Feedback triggers — the Asset configures.**
 
