@@ -40,8 +40,8 @@ Populate whichever slots the event needs inside the DataTable row (`Sound`, `Nia
 - **2D / UI events**: `Play UI Feedback`
 - **Montages**: Add `UAnimNotify_PlayFeedback` or `UAnimNotifyState_LoopFeedback` directly onto your animation timeline
 
-## Testing in One Click
+## Auditing in One Click
 
-Open **Tools → Feedback System Hub** to inspect every row across all Feedback DataTables, check for red `DUPLICATE` tag warnings, and click **Trigger** (or **Loop / Stop** in PIE) to preview your changes immediately.
+Open **Tools → Feedback System Hub** to inspect every row across all Feedback DataTables, check for red `DUPLICATE` tag warnings, and jump directly to any DataTable row in one click.
 
 Want to see every feature working side-by-side? Explore the built-in [Interactive Demo Showcase](../demo-showcase/) (`L_FeedbackShowcase`).

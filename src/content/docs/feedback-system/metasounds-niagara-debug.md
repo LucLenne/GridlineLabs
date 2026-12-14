@@ -38,7 +38,7 @@ Open the dedicated editor window via **Tools → Feedback System Hub** (or click
 - **Unified Row Browser**: Displays every row across all auto-discovered `Feedback DataTable` assets in one searchable table.
 - **Duplicate Tag Detection**: Highlights conflicting `FeedbackTag` keys across multiple tables with a bright `DUPLICATE` badge so audio/VFX teams never fight silent overrides.
 - **Color-Coded Slot Pills**: Instantly see which slots (`SFX`, `VFX`, `Actor`, `Haptic`, `Shake`, `Decal`, `Overlay`) are wired per row.
-- **1-Click Editor & PIE Preview**: Click **Trigger** in editor viewport or PIE, or test **Loop / Stop** handles live during Play-In-Editor.
+- **Direct Table Navigation**: Click **Open** on any row to open its owning DataTable asset, or toggle **PIE Debug Overlay** directly from the Hub toolbar.
 
 ## Live Viewport Overlay (`Feedback.Debug`)
 

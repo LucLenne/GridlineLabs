@@ -54,10 +54,10 @@ Press **Play (PIE)** inside `L_FeedbackShowcase`. The level uses `BP_DemoGameMod
 - **Tags Monitored:** `Feedback` (`bMatchChildTags = true`) via `ListenForFeedbackTag`, plus `PlayUIFeedback` (`Feedback.Demo.UI.Click`)
 - **What It Demonstrates:** The corner HUD widget displays the latest triggered tag and flashes its border whenever any station fires—holding **zero references** to any station Blueprint. Press **`Tab`** to unlock your mouse cursor and click **Test UI Feedback** to trigger 2D UI sound and controller haptics.
 
-## 4. Previewing Rows From Feedback System Hub
+## 4. Inspecting Rows From Feedback System Hub
 
-Even without walking through PIE, you can inspect and trigger every row inside `DT_Feedback_Demo` directly from **Tools → Feedback System Hub**:
+You can inspect and audit every row inside `DT_Feedback_Demo` directly from **Tools → Feedback System Hub**:
 
 1. Search `Feedback.Demo` in the Hub filter bar.
-2. Inspect the color-coded slot badges (`Audio`, `Niagara`, `Shake`, `Rumble`, `Decal`, `Overlay`, `Surfaces`).
-3. Click **Trigger** (or **Loop / Stop** while PIE is running) to verify individual rows in one click.
+2. Inspect the color-coded slot badges (`Audio`, `Niagara`, `Shake`, `Rumble`, `Decal`, `Overlay`, `Surfaces`) and confirm zero `DUPLICATE` tag warnings.
+3. Click **Open** on any row to jump directly to its source DataTable (`DT_Feedback_Demo`), or toggle **PIE Debug Overlay** to monitor events live in the viewport.

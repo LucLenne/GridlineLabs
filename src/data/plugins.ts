@@ -62,7 +62,8 @@ export const PLUGINS: PluginItem[] = [
       { label: 'Demo Showcase', href: '/docs/feedback-system/demo-showcase/' },
       { label: 'Release Notes (1.0)', href: '/docs/feedback-system/changelog/' },
       { label: 'Reporting Bugs', href: '/support/reporting-bugs/' },
-      { label: 'Refund Policy', href: '/support/refund-policy/' }
+      { label: 'Refund Policy', href: '/support/refund-policy/' },
+      { label: 'Discord Community', href: 'https://discord.gg/rqxWv3PEpX', external: true }
     ],
     highlights: [
       {
@@ -93,7 +94,7 @@ export const PLUGINS: PluginItem[] = [
       {
         title: 'Feedback System Hub & Live Debug',
         detail:
-          'Inspect every loaded row across all DataTables in one editor window, detect duplicate GameplayTags immediately, fire 1-click PIE previews, and visualize active tags and listeners in-viewport with Feedback.Debug 1.'
+          'Inspect every loaded row across all DataTables in one editor window, detect duplicate GameplayTags immediately, jump directly to any table row, and visualize active tags and listeners in-viewport with Feedback.Debug 1.'
       }
     ],
     specs: [

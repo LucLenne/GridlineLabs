@@ -26,5 +26,5 @@ All notable versions and feature milestones for **Feedback System** are tracked 
 ### Editor & Debugging Tooling
 
 - Registered clean `Feedback` root GameplayTag filter (`Categories = "Feedback"`), hiding unrelated engine GameplayTags in feedback pickers.
-- Added **`Feedback System Hub`** (`Tools → Feedback System Hub`) for searching all DataTables, spotting `DUPLICATE` tag conflicts, viewing active slot pills, and triggering 1-click PIE previews.
+- Added **`Feedback System Hub`** (`Tools → Feedback System Hub`) for searching all DataTables, spotting `DUPLICATE` tag conflicts, viewing active slot pills, and jumping directly to source DataTables.
 - Added DataTable toolbar buttons (**Feedback Hub** and **PIE Debug**) and runtime `Feedback.Debug` live screen overlay.
