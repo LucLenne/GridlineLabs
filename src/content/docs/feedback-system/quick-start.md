@@ -43,3 +43,5 @@ Populate whichever slots the event needs inside the DataTable row (`Sound`, `Nia
 ## Testing in One Click
 
 Open **Tools → Feedback System Hub** to inspect every row across all Feedback DataTables, check for red `DUPLICATE` tag warnings, and click **Trigger** (or **Loop / Stop** in PIE) to preview your changes immediately.
+
+Want to see every feature working side-by-side? Explore the built-in [Interactive Demo Showcase](../demo-showcase/) (`L_FeedbackShowcase`).

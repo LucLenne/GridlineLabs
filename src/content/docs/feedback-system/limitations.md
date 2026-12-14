@@ -3,7 +3,7 @@ title: Specifications & Limitations
 description: Mandatory technical checklist before integrating Feedback System into networked, third-party audio, or multi-version UE5 pipelines.
 plugin: feedback-system
 section: Reference
-order: 7
+order: 8
 updated: 2026-12-13
 ---
 

@@ -59,6 +59,7 @@ export const PLUGINS: PluginItem[] = [
       { label: 'Documentation', href: '/docs/feedback-system/overview/' },
       { label: 'Specifications & Limitations', href: '/docs/feedback-system/limitations/' },
       { label: 'Quick Start', href: '/docs/feedback-system/quick-start/' },
+      { label: 'Demo Showcase', href: '/docs/feedback-system/demo-showcase/' },
       { label: 'Release Notes (1.0)', href: '/docs/feedback-system/changelog/' },
       { label: 'Reporting Bugs', href: '/support/reporting-bugs/' },
       { label: 'Refund Policy', href: '/support/refund-policy/' }

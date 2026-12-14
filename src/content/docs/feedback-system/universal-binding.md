@@ -3,7 +3,7 @@ title: Universal Binding & Context Overrides
 description: React to any Feedback.* tag across UI widgets, props, and actors without coupling gameplay code, and remap tags per character or zone.
 plugin: feedback-system
 section: Core Concepts
-order: 5
+order: 6
 updated: 2026-12-13
 ---
 

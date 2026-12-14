@@ -3,7 +3,7 @@ title: MetaSounds, Niagara, Hub & Debugging
 description: Automatic parameter contracts for MetaSounds and Niagara, Feedback System Hub tooling, live HUD debugging, and Project Settings tuning.
 plugin: feedback-system
 section: Pipeline & Tooling
-order: 6
+order: 7
 updated: 2026-12-13
 ---
 

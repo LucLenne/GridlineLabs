@@ -3,7 +3,7 @@ title: DataTable Reference (FFeedbackTableRow)
 description: Complete breakdown of every sensory output slot, actor spawner, routing override, and safety control inside FFeedbackTableRow.
 plugin: feedback-system
 section: Core Concepts
-order: 3
+order: 4
 updated: 2026-12-13
 ---
 

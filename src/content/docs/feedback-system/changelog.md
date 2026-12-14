@@ -3,7 +3,7 @@ title: Release Notes & Changelog
 description: Version history, architecture milestones, and hotfixes for Feedback System by Gridline Labs.
 plugin: feedback-system
 section: Reference
-order: 8
+order: 9
 updated: 2026-12-13
 ---
 

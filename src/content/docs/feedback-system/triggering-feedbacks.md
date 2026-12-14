@@ -3,7 +3,7 @@ title: Triggering & Looping API
 description: Reference for UFeedbackBlueprintLibrary, hit detection helpers, AnimNotifies, and stateful looping handles in Blueprint & C++.
 plugin: feedback-system
 section: Core Concepts
-order: 4
+order: 5
 updated: 2026-12-13
 ---
 
