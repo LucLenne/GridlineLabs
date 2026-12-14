@@ -1,0 +1,64 @@
+---
+import type { PluginItem } from '../data/plugins';
+import { withBase } from '../utils/url';
+
+interface Props {
+  plugin: PluginItem;
+}
+
+const { plugin } = Astro.props;
+const isAvailable = plugin.status === 'Available on Fab';
+---
+
+<article class="card card-interactive plugin-card">
+  <div class="plugin-card-head">
+    <div class="plugin-icon-title">
+      {
+        plugin.icon ? (
+          <img src={withBase(plugin.icon)} alt={`${plugin.name} icon`} class="plugin-icon" width="48" height="48" />
+        ) : (
+          <div class="plugin-icon-placeholder">R&amp;D</div>
+        )
+      }
+      <div>
+        <h3>{plugin.name}</h3>
+        <div class="plugin-card-sub">{plugin.category}</div>
+      </div>
+    </div>
+
+    <span class={`badge ${isAvailable ? 'badge-emerald' : 'badge-amber'}`}>
+      {plugin.status}
+    </span>
+  </div>
+
+  <p style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">
+    {plugin.tagline}
+  </p>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);">
+    <span>{plugin.engineSupport}</span>
+    <span>·</span>
+    <span>{plugin.version}</span>
+    {
+      plugin.pricing && (
+        <>
+          <span>·</span>
+          <span>From {plugin.pricing.personal}</span>
+        </>
+      )
+    }
+  </div>
+
+  <div class="quick-links-bar" style="margin-top: auto;">
+    <a href={withBase(`/plugins/${plugin.slug}/`)} class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+      Product Portal
+    </a>
+    {
+      plugin.docsEntry && (
+        <a href={withBase(plugin.docsEntry)} class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+          Read Docs
+        </a>
+      )
+    }
+  </div>
+</article>

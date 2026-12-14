@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { getPluginBySlug } from '../data/plugins';
+import { withBase } from '../utils/url';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  allDocs: CollectionEntry<'docs'>[];
+  headings: Heading[];
+}
+
+const { entry, allDocs, headings } = Astro.props;
+const plugin = getPluginBySlug(entry.data.plugin);
+
+const pluginDocs = allDocs
+  .filter((d) => d.data.plugin === entry.data.plugin)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const sectionsMap = new Map<string, CollectionEntry<'docs'>[]>();
+for (const doc of pluginDocs) {
+  const list = sectionsMap.get(doc.data.section) ?? [];
+  list.push(doc);
+  sectionsMap.set(doc.data.section, list);
+}
+
+const currentIndex = pluginDocs.findIndex((d) => d.id === entry.id);
+const prevDoc = currentIndex > 0 ? pluginDocs[currentIndex - 1] : undefined;
+const nextDoc = currentIndex >= 0 && currentIndex < pluginDocs.length - 1 ? pluginDocs[currentIndex + 1] : undefined;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={`${entry.data.title} — ${plugin?.name ?? 'Documentation'} | Gridline Labs`} description={entry.data.description}>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation Navigation">
+      <div style="margin-bottom: 1.25rem; padding-left: 0.65rem;">
+        <a href={withBase(`/plugins/${entry.data.plugin}/`)} class="badge badge-cyan" style="text-decoration: none;">
+          {plugin?.name ?? entry.data.plugin} · v{plugin?.version ?? '1.0'}
+        </a>
+      </div>
+
+      {
+        Array.from(sectionsMap.entries()).map(([sectionName, docs]) => (
+          <div class="docs-nav-group">
+            <h4 class="docs-nav-title">{sectionName}</h4>
+            <ul class="docs-nav-list">
+              {docs.map((doc) => (
+                <li>
+                  <a href={withBase(`/docs/${doc.id}/`)} class={doc.id === entry.id ? 'active' : ''}>
+                    {doc.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </aside>
+
+    <article class="docs-article prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/docs/')}>Documentation</a>
+        <span>/</span>
+        <a href={withBase(`/plugins/${entry.data.plugin}/`)}>{plugin?.name ?? entry.data.plugin}</a>
+        <span>/</span>
+        <span>{entry.data.title}</span>
+      </nav>
+
+      <h1>{entry.data.title}</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1.75rem;">
+        {entry.data.description}
+      </p>
+
+      <slot />
+
+      <div class="docs-pager">
+        {
+          prevDoc ? (
+            <a href={withBase(`/docs/${prevDoc.id}/`)} class="pager-link prev">
+              <span class="pager-dir">← Previous</span>
+              <span class="pager-title">{prevDoc.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+        {
+          nextDoc ? (
+            <a href={withBase(`/docs/${nextDoc.id}/`)} class="pager-link next">
+              <span class="pager-dir">Next →</span>
+              <span class="pager-title">{nextDoc.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+      </div>
+    </article>
+
+    <aside class="docs-toc" aria-label="On this page">
+      {
+        tocHeadings.length > 0 && (
+          <>
+            <h4 class="docs-toc-title">On this page</h4>
+            <ul>
+              {tocHeadings.map((heading) => (
+                <li class={`depth-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </aside>
+  </div>
+</BaseLayout>

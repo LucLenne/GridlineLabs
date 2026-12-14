@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="About Gridline Labs | Unreal Engine 5 Studio Tooling"
+  description="About Gridline Labs — independent Unreal Engine 5 tooling studio building modular C++ plugins for AA, AAA, and agile development teams."
+>
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <span class="eyebrow">Studio Profile</span>
+      <h1 class="section-title" style="margin-bottom: 1.25rem;">About Gridline Labs</h1>
+
+      <div class="docs-article prose">
+        <p>
+          <strong>Gridline Labs</strong> is an independent Unreal Engine engineering studio dedicated to building focused,
+          production-hardened plugins for teams that value clean architecture, rapid designer iteration, and predictable runtime
+          performance.
+        </p>
+
+        <h2>Built From Production Pain Points</h2>
+        <p>
+          On multi-month Unreal Engine vertical slices and AA/AAA productions, small teams frequently run into the same
+          bottleneck: technical game designers and artists want expressive control over game feel, audio cues, VFX, and
+          narrative state—without risking merge conflicts or bloated C++ dependencies inside core gameplay classes.
+        </p>
+        <p>
+          Every module released by Gridline Labs begins inside real Unreal Engine 5 workflows with three strict constraints:
+        </p>
+        <ul>
+          <li>
+            <strong>Designer-First Ergonomics:</strong> Clean DataTables, scoped GameplayTag pickers, and clear in-editor
+            hubs that require zero guesswork for audio, VFX, and design teams.
+          </li>
+          <li>
+            <strong>Minimal Runtime Footprint:</strong> Soft asset references, async loading, configurable culling/anti-spam
+            guards, and zero external third-party SDK dependencies.
+          </li>
+          <li>
+            <strong>Honest Documentation:</strong> Clear tutorials, working C++ snippets, and transparent limitation pages
+            written by engineers, not marketing copywriters.
+          </li>
+        </ul>
+
+        <h2>What Comes Next</h2>
+        <p>
+          Following the release of <a href={withBase('/plugins/feedback-system/')}>Feedback System 1.0</a>, our R&amp;D roadmap
+          focuses on a localization-first <a href={withBase('/plugins/quest-narrative-system/')}>Quest &amp; Narrative System</a>{' '}
+          built to connect seamlessly with Unreal String Tables and Feedback GameplayTags.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

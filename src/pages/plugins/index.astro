@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PluginCard from '../../components/PluginCard.astro';
+import { PLUGINS } from '../../data/plugins';
+---
+
+<BaseLayout
+  title="Plugins & Packages | Gridline Labs"
+  description="Browse Unreal Engine 5 plugins and upcoming R&D modules developed by Gridline Labs."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Packages</span>
+          <h1 class="section-title">Unreal Engine 5 Plugins &amp; Roadmap</h1>
+          <p class="section-subtitle">
+            Modular C++ plugins engineered to stay clean inside production codebases—paired with clear documentation,
+            version changelogs, and explicit technical limitations.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {PLUGINS.map((plugin) => <PluginCard plugin={plugin} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title="Support Portal | Gridline Labs"
+  description="Documentation, bug reporting guidelines, pre-purchase limitations, and direct support channels for Gridline Labs Unreal Engine 5 plugins."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Support Center</span>
+          <h1 class="section-title">How Can We Help?</h1>
+          <p class="section-subtitle">
+            Find answers fast across our technical manuals, inspect known limitations before purchasing, or send a structured
+            diagnostic report to our engineering team.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-interactive">
+          <span class="badge badge-cyan" style="margin-bottom: 0.85rem;">Step 1 · Self-Serve</span>
+          <h3 style="margin: 0 0 0.5rem;">Technical Manuals</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Verify Quick Start steps, DataTable slot contracts, <code>Feedback.*</code> tag filtering rules, and live{' '}
+            <code>Feedback.Debug</code> diagnostics.
+          </p>
+          <a href={withBase('/docs/feedback-system/overview/')} class="btn btn-secondary" style="margin-top: 0.5rem;">
+            Open Documentation
+          </a>
+        </div>
+
+        <div class="card card-interactive">
+          <span class="badge badge-amber" style="margin-bottom: 0.85rem;">Step 2 · Diagnostics</span>
+          <h3 style="margin: 0 0 0.5rem;">Reporting Bugs</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Follow our bug report checklist with UE5 logs, minimal repro steps, and Feedback System Hub exports for fast fixes.
+          </p>
+          <a href={withBase('/support/reporting-bugs/')} class="btn btn-primary" style="margin-top: 0.5rem;">
+            Bug Report Guide
+          </a>
+        </div>
+
+        <div class="card card-interactive">
+          <span class="badge badge-neutral" style="margin-bottom: 0.85rem;">Step 3 · Licensing</span>
+          <h3 style="margin: 0 0 0.5rem;">Refund Policy &amp; Specs</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            Understand Fab Marketplace refund conditions and verify client-only / native audio scope before buying.
+          </p>
+          <a href={withBase('/support/refund-policy/')} class="btn btn-secondary" style="margin-top: 0.5rem;">
+            Read Refund Policy
+          </a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 2rem;">
+        <h2 style="margin: 0 0 0.75rem; font-size: 1.35rem;">Direct Contact Channels</h2>
+        <p style="color: var(--text-secondary); margin: 0 0 1.25rem;">
+          When contacting support, include your plugin version, Unreal Engine version (e.g., 5.9), and whether the issue occurs
+          in PIE or a packaged Shipping build.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href={`mailto:${SITE.email}`} class="btn btn-primary">Email Support ({SITE.email})</a>
+          <a href={SITE.fabPublisherUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Fab Publisher Page ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

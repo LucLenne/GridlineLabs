@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { withBase } from '../../utils/url';
+
+const bugTemplate = `Plugin Name & Version: Feedback System 1.0.0
+Unreal Engine Version: UE 5.9.x
+Platform / Build Config: Windows / Development Editor (or Packaged Shipping)
+Context: PIE / Packaged Build / Dedicated Server
+
+--- Summary ---
+Short one-line description of what happened vs. what you expected.
+
+--- Reproduction Steps ---
+1. Open DT_Feedback_Combat and add tag Feedback.Combat.Example
+2. Assign MetaSound / Niagara / FeedbackActorClass
+3. Call PlayFeedbackFromHit from Character Blueprint
+4. Observe...
+
+--- Diagnostics Checked ---
+[ ] Checked Tools -> Feedback System Hub for red DUPLICATE tags
+[ ] Checked Feedback.Debug 1 overlay in PIE
+[ ] Verified GameplayTag sits under the Feedback.* root category
+
+--- Attachments ---
+- Relevant Saved/Logs/*.log excerpt
+- Screenshot of the DataTable row & Feedback System Hub status`;
+---
+
+<BaseLayout
+  title="Reporting Bugs | Gridline Labs"
+  description="How to submit fast, actionable Unreal Engine 5 plugin bug reports to Gridline Labs."
+>
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/support/')}>Support</a>
+        <span>/</span>
+        <span>Reporting Bugs</span>
+      </nav>
+
+      <div class="docs-article prose">
+        <h1>Reporting Bugs</h1>
+        <p>
+          Reproducible reports let us identify and patch edge cases quickly. Before opening a ticket, please check the quick
+          diagnostics below and attach the structured report template.
+        </p>
+
+        <h2>1. Quick Pre-Report Diagnostics</h2>
+        <ul>
+          <li>
+            <strong>Duplicate Tags:</strong> Open <code>Tools → Feedback System Hub</code> and make sure no rows show a red{' '}
+            <code>DUPLICATE</code> badge across multiple DataTables.
+          </li>
+          <li>
+            <strong>Root Tag Scope:</strong> Verify every tag sits inside the <code>Feedback.*</code> root namespace so it passes
+            category pickers cleanly.
+          </li>
+          <li>
+            <strong>Live Overlay:</strong> Enable <code>Feedback.Debug 1</code> in the console during Play-In-Editor to confirm
+            whether the event was suppressed by anti-spam cooldown, distance culling, or a{' '}
+            <code>UFeedbackContextComponent</code> override.
+          </li>
+          <li>
+            <strong>Known Scope:</strong> Confirm your setup matches the{' '}
+            <a href={withBase('/docs/feedback-system/limitations/')}>Specifications &amp; Limitations</a> guide (UE 5.9+, local
+            cosmetic execution, native audio slots).
+          </li>
+        </ul>
+
+        <h2>2. Copyable Bug Report Template</h2>
+        <p>Click below to copy the template and email it to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+        <div class="card" style="background: var(--bg-code); padding: 1.25rem; margin: 1.25rem 0;">
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 0.75rem;">
+            <button type="button" id="copy-bug-template-btn" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.82rem;">
+              Copy Bug Report Template
+            </button>
+          </div>
+          <pre id="bug-template-text" style="margin: 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.84rem; color: var(--text-secondary);">{bugTemplate}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('copy-bug-template-btn');
+      const pre = document.getElementById('bug-template-text');
+      if (btn && pre) {
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.innerText || '');
+            btn.textContent = 'Copied to Clipboard!';
+            setTimeout(() => (btn.textContent = 'Copy Bug Report Template'), 2000);
+          } catch {
+            btn.textContent = 'Copy Failed — Select Text Manually';
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

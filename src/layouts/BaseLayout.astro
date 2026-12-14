@@ -1,0 +1,299 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../config/site';
+import { withBase, normalizeRoute } from '../utils/url';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${SITE.name} — Unreal Engine 5 Plugins & Architecture`,
+  description = SITE.description,
+  ogImage = '/images/plugins/feedback-system/banner.jpg'
+} = Astro.props;
+
+const currentPath = normalizeRoute(Astro.url.pathname);
+
+const docsEntries = await getCollection('docs');
+const newsEntries = await getCollection('news');
+
+const searchIndex = [
+  ...docsEntries.map((doc) => ({
+    title: doc.data.title,
+    meta: `Docs · ${doc.data.section}`,
+    description: doc.data.description,
+    url: withBase(`/docs/${doc.id}/`)
+  })),
+  ...newsEntries.map((post) => ({
+    title: post.data.title,
+    meta: `News · ${post.data.category}`,
+    description: post.data.description,
+    url: withBase(`/news/${post.id}/`)
+  })),
+  {
+    title: 'Feedback System — Product Overview',
+    meta: 'Plugin · Fab',
+    description: 'Tag-driven DataTable router for MetaSounds, Niagara, haptics, and Blueprints.',
+    url: withBase('/plugins/feedback-system/')
+  },
+  {
+    title: 'Reporting Bugs Guide',
+    meta: 'Support · Diagnostics',
+    description: 'How to submit actionable Unreal Engine 5 bug reports with logs and reproduction steps.',
+    url: withBase('/support/reporting-bugs/')
+  },
+  {
+    title: 'Refund Policy',
+    meta: 'Support · Licensing',
+    description: 'Fab marketplace refund expectations and pre-purchase limitation checklist.',
+    url: withBase('/support/refund-policy/')
+  }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={withBase(ogImage)} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={withBase('/')} class="brand-link">
+          <img src={withBase('/favicon.svg')} alt="" class="brand-mark" width="30" height="30" />
+          <span>{SITE.name}</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            {
+              SITE.navLinks.map((item) => {
+                const isActive =
+                  currentPath === normalizeRoute(item.href) ||
+                  (item.matchPrefix && currentPath.startsWith(item.matchPrefix));
+                return (
+                  <li>
+                    <a href={withBase(item.href)} class={isActive ? 'active' : ''}>
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search documentation and news">
+            <span>Search</span>
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        {
+          SITE.navLinks.map((item) => (
+            <a href={withBase(item.href)}>{item.label}</a>
+          ))
+        }
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href={withBase('/')} class="brand-link" style="margin-bottom: 0.75rem;">
+              <img src={withBase('/favicon.svg')} alt="" class="brand-mark" width="26" height="26" />
+              <span>{SITE.name}</span>
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 38ch; margin: 0;">
+              {SITE.tagline}
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              {
+                SITE.footerLinks.resources.map((link) => (
+                  <li>
+                    <a href={withBase(link.href)}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Support & Studio</h4>
+            <ul>
+              {
+                SITE.footerLinks.support.map((link) => (
+                  <li>
+                    <a href={withBase(link.href)}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© {SITE.copyrightYear} {SITE.name}. Built for Unreal Engine 5 developers.</span>
+          <span>Unreal Engine is a trademark of Epic Games, Inc.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="search-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-input">
+      <div class="search-dialog">
+        <div class="search-input-row">
+          <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem;">&gt;_</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search docs, DataTable slots, MetaSounds, limitations..."
+            autocomplete="off"
+          />
+          <button type="button" id="close-search-btn" class="btn btn-ghost" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
+            ESC
+          </button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ searchIndex }}>
+      (() => {
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', () => {
+            const isOpen = drawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+        }
+
+        const modal = document.getElementById('search-modal');
+        const openBtn = document.getElementById('open-search-btn');
+        const closeBtn = document.getElementById('close-search-btn');
+        const input = document.getElementById('search-input');
+        const resultsEl = document.getElementById('search-results');
+
+        function renderResults(query) {
+          if (!resultsEl) return;
+          const q = (query || '').trim().toLowerCase();
+          const filtered = q
+            ? searchIndex.filter(
+                (item) =>
+                  item.title.toLowerCase().includes(q) ||
+                  item.meta.toLowerCase().includes(q) ||
+                  item.description.toLowerCase().includes(q)
+              )
+            : searchIndex.slice(0, 7);
+
+          if (filtered.length === 0) {
+            resultsEl.innerHTML =
+              '<div style="padding: 1.25rem; color: var(--text-muted); font-size: 0.9rem;">No matching pages found.</div>';
+            return;
+          }
+
+          resultsEl.innerHTML = filtered
+            .slice(0, 10)
+            .map(
+              (item) => `
+              <a class="search-result-item" href="${item.url}">
+                <div class="search-result-title">${item.title}</div>
+                <div class="search-result-meta">${item.meta} — ${item.description}</div>
+              </a>`
+            )
+            .join('');
+        }
+
+        function openModal() {
+          if (!modal || !input) return;
+          modal.classList.add('open');
+          renderResults(input.value);
+          setTimeout(() => input.focus(), 20);
+        }
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.remove('open');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+        }
+        if (input) {
+          input.addEventListener('input', (e) => renderResults(e.target.value));
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openModal();
+          } else if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+            closeModal();
+          }
+        });
+
+        document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
+          if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'code-block-wrap';
+          pre.parentNode.insertBefore(wrapper, pre);
+          wrapper.appendChild(pre);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-code-btn';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', async () => {
+            const text = pre.innerText || pre.textContent || '';
+            try {
+              await navigator.clipboard.writeText(text);
+              btn.textContent = 'Copied';
+              setTimeout(() => (btn.textContent = 'Copy'), 1500);
+            } catch {
+              btn.textContent = 'Error';
+            }
+          });
+          wrapper.appendChild(btn);
+        });
+      })();
+    </script>
+  </body>
+</html>

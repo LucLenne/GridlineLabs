@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLUGINS } from '../../data/plugins';
+import { withBase } from '../../utils/url';
+
+const allDocs = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+
+const docsByPlugin = new Map<string, typeof allDocs>();
+for (const doc of allDocs) {
+  const arr = docsByPlugin.get(doc.data.plugin) ?? [];
+  arr.push(doc);
+  docsByPlugin.set(doc.data.plugin, arr);
+}
+---
+
+<BaseLayout
+  title="Documentation Hub | Gridline Labs"
+  description="Official technical manuals, Quick Start guides, API references, and limitation notes for Gridline Labs Unreal Engine 5 plugins."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Technical Manuals</span>
+          <h1 class="section-title">Documentation Hub</h1>
+          <p class="section-subtitle">
+            Select a plugin below to open its full manual, inspect C++/Blueprint node references, or press
+            <code>Ctrl + K</code> to jump directly to any topic.
+          </p>
+        </div>
+      </div>
+
+      {
+        PLUGINS.map((plugin) => {
+          const pluginDocs = docsByPlugin.get(plugin.slug) ?? [];
+          return (
+            <div class="card" style="margin-bottom: 2rem;">
+              <div class="plugin-card-head" style="margin-bottom: 1.25rem;">
+                <div class="plugin-icon-title">
+                  {plugin.icon ? (
+                    <img src={withBase(plugin.icon)} alt="" class="plugin-icon" width="48" height="48" />
+                  ) : (
+                    <div class="plugin-icon-placeholder">R&amp;D</div>
+                  )}
+                  <div>
+                    <h2 style="margin: 0; font-size: 1.45rem;">{plugin.name}</h2>
+                    <div class="plugin-card-sub">
+                      {plugin.engineSupport} · {plugin.version}
+                    </div>
+                  </div>
+                </div>
+                <span class={`badge ${plugin.status === 'Available on Fab' ? 'badge-emerald' : 'badge-amber'}`}>
+                  {plugin.status}
+                </span>
+              </div>
+
+              {pluginDocs.length > 0 ? (
+                <div class="grid-2" style="gap: 0.9rem;">
+                  {pluginDocs.map((doc) => (
+                    <a
+                      href={withBase(`/docs/${doc.id}/`)}
+                      style="display: block; padding: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(7, 11, 18, 0.6);"
+                    >
+                      <div style="font-size: 0.74rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem;">
+                        {doc.data.section}
+                      </div>
+                      <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                        {doc.data.title}
+                      </div>
+                      <div style="font-size: 0.86rem; color: var(--text-muted);">{doc.data.description}</div>
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p style="margin: 0; color: var(--text-muted);">
+                  Public documentation for <strong>{plugin.name}</strong> will be published alongside its Beta release. Follow{' '}
+                  <a href={withBase('/news/')}>News</a> for architecture updates.
+                </p>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

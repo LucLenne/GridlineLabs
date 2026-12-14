@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout
+  title="News & Engineering Notes | Gridline Labs"
+  description="Plugin releases, architecture deep dives, and R&D dispatches from Gridline Labs."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Dispatches</span>
+          <h1 class="section-title">News &amp; Engineering Notes</h1>
+          <p class="section-subtitle">
+            Release announcements, DataTable workflow tips, and Unreal Engine 5 architecture articles from Gridline Labs.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        {posts.map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

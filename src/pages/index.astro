@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PluginCard from '../components/PluginCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { PLUGINS } from '../data/plugins';
+import { withBase } from '../utils/url';
+
+const flagship = PLUGINS[0];
+const newsPosts = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title="Gridline Labs — Unreal Engine 5 Plugins & Production Architecture">
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Gridline Labs · Unreal Engine 5 Tooling</span>
+      <h1>Production-grade UE5 plugins built for clarity, speed, and scale.</h1>
+      <p class="hero-lead">
+        We engineer focused C++ and DataTable-driven Unreal Engine 5 modules designed for technical game designers,
+        gameplay programmers, and lean teams shipping AA and AAA-grade experiences.
+      </p>
+      <div class="hero-actions">
+        <a href={withBase('/plugins/feedback-system/')} class="btn btn-primary">Explore Feedback System</a>
+        <a href={withBase('/docs/feedback-system/overview/')} class="btn btn-secondary">Read Documentation</a>
+        <a href={withBase('/news/')} class="btn btn-ghost">Release Notes &amp; Articles</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Flagship Release</span>
+          <h2 class="section-title">Feedback System 1.0</h2>
+          <p class="section-subtitle">
+            Tag-driven audio, VFX, haptics, and Blueprint routing—built so designers configure assets while gameplay stays clean.
+          </p>
+        </div>
+        <a href={withBase('/plugins/feedback-system/')} class="btn btn-ghost">Full Specifications →</a>
+      </div>
+
+      <div class="spotlight">
+        <div class="spotlight-media">
+          <img
+            src={withBase(flagship.banner!)}
+            alt="Feedback System Unreal Engine 5 Plugin Banner"
+            width="1920"
+            height="1080"
+          />
+        </div>
+
+        <div>
+          <div class="spotlight-meta">
+            <span class="badge badge-emerald">{flagship.status}</span>
+            <span class="badge badge-cyan">{flagship.engineSupport}</span>
+            {flagship.pricing && <span class="badge badge-neutral">From {flagship.pricing.personal}</span>}
+          </div>
+
+          <h2>The Feedback triggers — the Asset configures.</h2>
+          <p>{flagship.summary}</p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href={withBase('/docs/feedback-system/quick-start/')} class="btn btn-primary">Quick Start Guide</a>
+            <a href={withBase('/docs/feedback-system/limitations/')} class="btn btn-secondary">Limitations Checklist</a>
+          </div>
+
+          <div class="quick-links-bar">
+            {
+              flagship.quickLinks.map((link) => (
+                <a href={withBase(link.href)} class="quick-pill">
+                  {link.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Catalog &amp; R&amp;D</span>
+          <h2 class="section-title">Plugins &amp; Active Research</h2>
+        </div>
+        <a href={withBase('/plugins/')} class="btn btn-ghost">View All Packages →</a>
+      </div>
+
+      <div class="grid-2">
+        {PLUGINS.map((plugin) => <PluginCard plugin={plugin} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Engineering Principles</span>
+          <h2 class="section-title">Why Studios Choose Gridline Labs</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-cyan" style="margin-bottom: 0.9rem;">01 · Zero Coupling</span>
+          <h3 style="margin: 0 0 0.5rem;">Clean Separation of Concerns</h3>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+            Gameplay systems emit semantic GameplayTags. Audio, Niagara, UI widgets, and DualSense haptics subscribe
+            without polluting combat or movement headers.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-cyan" style="margin-bottom: 0.9rem;">02 · Zero Bloat</span>
+          <h3 style="margin: 0 0 0.5rem;">Engine-Native C++ Modules</h3>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+            Zero third-party DLLs or heavy startup asset chains. Soft references, async loading, and automatic cook
+            registration ship ready for shipping builds.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-cyan" style="margin-bottom: 0.9rem;">03 · Transparency</span>
+          <h3 style="margin: 0 0 0.5rem;">Upfront Specs &amp; Limitations</h3>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;">
+            Every product page documents exact engine versions, multiplayer scope, and audio assumptions clearly before
+            you add a plugin to your pipeline.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Dispatches</span>
+          <h2 class="section-title">Latest News &amp; Architecture Notes</h2>
+        </div>
+        <a href={withBase('/news/')} class="btn btn-ghost">All Posts →</a>
+      </div>
+
+      <div class="grid-2">
+        {newsPosts.slice(0, 2).map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

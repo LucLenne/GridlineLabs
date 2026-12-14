@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title="Refund Policy | Gridline Labs"
+  description="Pre-purchase expectations and Fab Marketplace refund policy guidance for Gridline Labs Unreal Engine 5 plugins."
+>
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span>/</span>
+        <a href={withBase('/support/')}>Support</a>
+        <span>/</span>
+        <span>Refund Policy</span>
+      </nav>
+
+      <article class="docs-article prose">
+        <h1>Refund Policy</h1>
+        <p>
+          All purchases of <strong>Gridline Labs</strong> plugins on Fab are governed by the official Epic Games Fab Marketplace
+          terms and refund guidelines. Because Unreal Engine C++ source plugins cannot be cryptographically revoked after
+          download, verifying fit prior to checkout is essential.
+        </p>
+
+        <h2>Review Specifications Before Purchasing</h2>
+        <p>
+          Every product page lists an explicit <strong>Specifications &amp; Limitations</strong> section so teams can validate
+          engine version, multiplayer ownership, and audio middleware boundaries upfront:
+        </p>
+        <ul>
+          <li>
+            <a href={withBase('/docs/feedback-system/limitations/')}>Feedback System — Specifications &amp; Limitations</a>
+          </li>
+        </ul>
+
+        <h2>When Refunds Are Supported</h2>
+        <ul>
+          <li>
+            <strong>Verified Technical Defect:</strong> If a documented core feature crashes or fails to function as specified on a
+            supported Unreal Engine version and cannot be resolved through <a href={withBase('/support/reporting-bugs/')}>Support</a>.
+          </li>
+          <li>
+            <strong>Duplicate / Accidental Purchase:</strong> Handled directly through Epic Games / Fab billing support.
+          </li>
+        </ul>
+
+        <h2>Cases Outside Refund Eligibility</h2>
+        <ul>
+          <li>Engine versions outside the stated minimum requirement (for example, Unreal Engine 5.3–5.8 when a plugin requires UE 5.9+).</li>
+          <li>Documented architectural limitations explicitly listed prior to checkout (such as built-in network replication or native Wwise/FMOD slots in Feedback System 1.0).</li>
+          <li>Project cancellation or scope changes after full C++ source access has been downloaded.</li>
+        </ul>
+
+        <p>
+          Have a pre-sales compatibility question? Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a> before purchasing
+          and we will gladly confirm whether the plugin fits your stack.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
