@@ -191,6 +191,37 @@ const searchIndex = [
       </div>
     </div>
 
+    <div class="lightbox-backdrop" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div class="lightbox-toolbar">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <span class="lightbox-caption" id="lightbox-caption"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightbox-zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button>
+          <button type="button" class="lightbox-btn" id="lightbox-zoom-reset" title="Reset zoom (0)">100%</button>
+          <button type="button" class="lightbox-btn" id="lightbox-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+          <a
+            class="lightbox-btn"
+            id="lightbox-raw-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open image file in new tab"
+          >
+            Open ↗
+          </a>
+          <button type="button" class="lightbox-btn" id="lightbox-close" title="Close (Esc)" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" draggable="false" />
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+    </div>
+
     <script is:inline define:vars={{ searchIndex }}>
       (() => {
         const menuBtn = document.getElementById('mobile-menu-toggle');
@@ -262,6 +293,39 @@ const searchIndex = [
         }
 
         document.addEventListener('keydown', (e) => {
+          if (lightbox && lightbox.classList.contains('open')) {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              closeLightbox();
+              return;
+            }
+            if (e.key === 'ArrowLeft' && zoomImages.length > 1) {
+              e.preventDefault();
+              showLightboxIndex(currentLightboxIdx - 1);
+              return;
+            }
+            if (e.key === 'ArrowRight' && zoomImages.length > 1) {
+              e.preventDefault();
+              showLightboxIndex(currentLightboxIdx + 1);
+              return;
+            }
+            if (e.key === '+' || e.key === '=') {
+              e.preventDefault();
+              setLightboxZoom(lightboxScale + 0.5);
+              return;
+            }
+            if (e.key === '-') {
+              e.preventDefault();
+              setLightboxZoom(lightboxScale - 0.5);
+              return;
+            }
+            if (e.key === '0') {
+              e.preventDefault();
+              setLightboxZoom(1.0);
+              return;
+            }
+          }
+
           if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             openModal();
@@ -269,6 +333,184 @@ const searchIndex = [
             closeModal();
           }
         });
+
+        const lightbox = document.getElementById('image-lightbox');
+        const lightboxStage = document.getElementById('lightbox-stage');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxRawLink = document.getElementById('lightbox-raw-link');
+        const lightboxZoomReset = document.getElementById('lightbox-zoom-reset');
+        const lightboxZoomIn = document.getElementById('lightbox-zoom-in');
+        const lightboxZoomOut = document.getElementById('lightbox-zoom-out');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        const zoomImages = Array.from(document.querySelectorAll('.gallery-media img, .prose img, .spotlight-media img'));
+        let currentLightboxIdx = 0;
+        let lightboxScale = 1.0;
+        let lightboxFitWidth = 0;
+        let isDraggingPan = false;
+        let didDragPan = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragScrollLeft = 0;
+        let dragScrollTop = 0;
+
+        function setLightboxZoom(nextScale) {
+          if (!lightboxImg || !lightboxStage) return;
+          const clamped = Math.max(1.0, Math.min(3.0, Math.round(nextScale * 100) / 100));
+          if (clamped > 1.0 && lightboxScale <= 1.0) {
+            const measured = lightboxImg.getBoundingClientRect().width;
+            lightboxFitWidth = measured > 40 ? measured : Math.min(window.innerWidth * 0.9, 1440);
+          }
+          lightboxScale = clamped;
+
+          if (lightboxZoomReset) {
+            lightboxZoomReset.textContent = `${Math.round(lightboxScale * 100)}%`;
+          }
+
+          if (lightboxScale <= 1.01) {
+            lightboxStage.classList.remove('zoomed');
+            lightboxImg.style.width = '';
+            lightboxImg.style.maxWidth = '';
+            lightboxImg.style.maxHeight = '';
+            lightboxStage.scrollTop = 0;
+            lightboxStage.scrollLeft = 0;
+          } else {
+            const baseW = lightboxFitWidth || Math.min(window.innerWidth * 0.9, 1440);
+            lightboxStage.classList.add('zoomed');
+            lightboxImg.style.maxWidth = 'none';
+            lightboxImg.style.maxHeight = 'none';
+            lightboxImg.style.width = `${Math.round(baseW * lightboxScale)}px`;
+          }
+        }
+
+        function resolveImageCaption(img) {
+          const card = img.closest('.gallery-card');
+          if (card) {
+            const heading = card.querySelector('.gallery-caption h3');
+            if (heading && heading.textContent) return heading.textContent.trim();
+          }
+          return img.getAttribute('alt') || '';
+        }
+
+        function showLightboxIndex(idx) {
+          if (!lightbox || !lightboxImg || zoomImages.length === 0) return;
+          currentLightboxIdx = (idx + zoomImages.length) % zoomImages.length;
+          const target = zoomImages[currentLightboxIdx];
+          const src = target.currentSrc || target.getAttribute('src') || '';
+
+          lightboxScale = 1.0;
+          lightboxFitWidth = 0;
+          setLightboxZoom(1.0);
+          lightboxImg.src = src;
+          lightboxImg.alt = target.getAttribute('alt') || '';
+
+          if (lightboxCaption) lightboxCaption.textContent = resolveImageCaption(target);
+          if (lightboxCounter) lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${zoomImages.length}`;
+          if (lightboxRawLink) lightboxRawLink.href = src;
+
+          const showNav = zoomImages.length > 1;
+          if (lightboxPrev) lightboxPrev.style.display = showNav ? '' : 'none';
+          if (lightboxNext) lightboxNext.style.display = showNav ? '' : 'none';
+        }
+
+        function openLightbox(idx) {
+          if (!lightbox || zoomImages.length === 0) return;
+          showLightboxIndex(idx);
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          if (!lightbox) return;
+          lightbox.classList.remove('open');
+          document.body.style.overflow = '';
+          setLightboxZoom(1.0);
+        }
+
+        zoomImages.forEach((img, idx) => {
+          const trigger = img.closest('a.gallery-media') || img;
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openLightbox(idx);
+          });
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) lightboxPrev.addEventListener('click', () => showLightboxIndex(currentLightboxIdx - 1));
+        if (lightboxNext) lightboxNext.addEventListener('click', () => showLightboxIndex(currentLightboxIdx + 1));
+        if (lightboxZoomIn) lightboxZoomIn.addEventListener('click', () => setLightboxZoom(lightboxScale + 0.5));
+        if (lightboxZoomOut) lightboxZoomOut.addEventListener('click', () => setLightboxZoom(lightboxScale - 0.5));
+        if (lightboxZoomReset) lightboxZoomReset.addEventListener('click', () => setLightboxZoom(1.0));
+
+        if (lightboxImg) {
+          lightboxImg.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (didDragPan) {
+              didDragPan = false;
+              return;
+            }
+            setLightboxZoom(lightboxScale > 1.05 ? 1.0 : 2.0);
+          });
+        }
+
+        if (lightboxStage) {
+          lightboxStage.addEventListener('click', (e) => {
+            if (didDragPan) {
+              didDragPan = false;
+              return;
+            }
+            if (e.target === lightboxStage) closeLightbox();
+          });
+
+          lightboxStage.addEventListener(
+            'wheel',
+            (e) => {
+              if (!lightbox || !lightbox.classList.contains('open')) return;
+              e.preventDefault();
+              setLightboxZoom(lightboxScale + (e.deltaY < 0 ? 0.5 : -0.5));
+            },
+            { passive: false }
+          );
+
+          lightboxStage.addEventListener('mousedown', (e) => {
+            if (lightboxScale <= 1.01) return;
+            isDraggingPan = true;
+            didDragPan = false;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragScrollLeft = lightboxStage.scrollLeft;
+            dragScrollTop = lightboxStage.scrollTop;
+            lightboxStage.classList.add('dragging');
+          });
+
+          window.addEventListener('mousemove', (e) => {
+            if (!isDraggingPan || !lightboxStage) return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) didDragPan = true;
+            lightboxStage.scrollLeft = dragScrollLeft - dx;
+            lightboxStage.scrollTop = dragScrollTop - dy;
+          });
+
+          window.addEventListener('mouseup', () => {
+            if (!isDraggingPan) return;
+            isDraggingPan = false;
+            if (lightboxStage) lightboxStage.classList.remove('dragging');
+            setTimeout(() => {
+              didDragPan = false;
+            }, 0);
+          });
+        }
+
+        if (lightbox) {
+          lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
 
         document.querySelectorAll('.prose pre.astro-code').forEach((pre) => {
           if (pre.parentElement && pre.parentElement.classList.contains('code-block-wrap')) return;
