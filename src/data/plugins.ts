@@ -87,14 +87,14 @@ export const PLUGINS: PluginItem[] = [
           'Subscribe anywhere using ListenForFeedbackTag (Widgets, Actors, Level BPs) or attach UFeedbackContextComponent to remap tags per character, zone, or armor state without editing gameplay logic.'
       },
       {
-        title: 'Surface-Aware Routing & Chaining',
+        title: 'Cascading Inheritance & Surface Routing',
         detail:
-          'Map EPhysicalSurface hits to specialized surface child tags automatically, chain secondary feedbacks with cycle-safe AlsoTriggerTags, and interrupt conflicting loops with StopFeedbackTags.'
+          'Inherit empty asset slots automatically from parent GameplayTags (Feedback.Combat.Hit -> Hit.Boss) or SurfaceRedirects rows with zero duplicated wiring, plus cycle-safe AlsoTriggerTags and StopFeedbackTags.'
       },
       {
-        title: 'Feedback System Hub & Live Debug',
+        title: 'Feedback System Hub, Validation & Live Trace',
         detail:
-          'Inspect every loaded row across all DataTables in one editor window, detect duplicate GameplayTags immediately, jump directly to any table row, and visualize active tags and listeners in-viewport with Feedback.Debug 1.'
+          'Audit every DataTable with Missing Audio/VFX filters, Validate All checks, Usages Reference Viewer links, clickable parent-inheritance jump buttons, PreloadFeedbackCategory streaming, and the Live Trace PIE diagnostic log.'
       }
     ],
     specs: [

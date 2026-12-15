@@ -18,7 +18,8 @@ Instead of scattering audio, Niagara, camera shake, and controller vibration cal
 1. **Zero redundant tuning inside DataTables**: You will not find volume multipliers, fade curves, or scale vectors cluttering `FFeedbackTableRow`. Timing, attenuation, particle scale, and shake curves belong inside your MetaSounds, Niagara systems, Camera Shakes, and Blueprints.
 2. **Zero-config DataTable discovery**: Split feedbacks across multiple DataTables (`DT_Feedback_UI`, `DT_Feedback_Combat`, `DT_Feedback_World`) without touching `Project Settings`. Every `Feedback DataTable` asset is discovered automatically at runtime and registered for packaging during cook (`OnModifyCook`).
 3. **Clean Tag Picker Hygiene**: Only the `Feedback` root category is registered by the plugin. DataTable and Blueprint pickers filter to `Feedback.*` (`Categories = "Feedback"`), hiding unrelated engine tags such as `EnhancedInput`, `Niagara`, or `Test`.
-4. **Universal Listener Pattern**: Widgets, Level Blueprints, Props, and Ambient Managers can subscribe to any tag via `ListenForFeedbackTag` without touching gameplay scripts.
+4. **Cascading Parent Tag Inheritance**: Leave empty (`None`) slots on specialized child tags (`Feedback.Combat.Hit.Boss`) or `SurfaceRedirects` rows to inherit base sounds, VFX, or shakes from parent tags automatically (`bInheritFromParentTags`)—complete with 1-click **Open Asset**, **Browse**, and **Parent Table** provenance buttons in the [DataTable Reference](../datatable-reference/#parent-tag-inheritance-and-asset-provenance).
+5. **Universal Listener Pattern**: Widgets, Level Blueprints, Props, and Ambient Managers can subscribe to any tag via `ListenForFeedbackTag` without touching gameplay scripts.
 
 ## Architecture Flow
 

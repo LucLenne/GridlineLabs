@@ -36,17 +36,22 @@ When a `UNiagaraSystem` is spawned or updated by the plugin, exposed User Parame
 Open the dedicated editor window via **Tools → Feedback System Hub** (or click the **Feedback Hub** button right inside any Feedback DataTable toolbar):
 
 - **Unified Row Browser**: Displays every row across all auto-discovered `Feedback DataTable` assets in one searchable table.
+- **Quick Audit Filters (`All`, `Issues`, `Inherited`, `Missing Audio`, `Missing VFX`, `Bind-Only`)**: Producer and audio/VFX leads can isolate rows missing a `Sound` or missing `NiagaraSystem`/`FeedbackActorClass` (accounting for parent inheritance) in one click.
+- **Automatic Validation (`Validate All`)**: Audits all project DataTables for missing `FeedbackTag` entries, cross-table duplicates, broken or moved soft asset paths, self-loops/mutual cycles in `SurfaceRedirects` or `AlsoTriggerTags`, and unindexed target tags—presenting a collapsible validation report with 1-click **Open** table links and **`ISSUE`** badges.
 - **Duplicate Tag Detection**: Highlights conflicting `FeedbackTag` keys across multiple tables with a bright `DUPLICATE` badge so audio/VFX teams never fight silent overrides.
 - **Color-Coded Slot Pills & Clickable Inheritance**: Instantly see which local slots (`Audio`, `Niagara`, `Actor`, `Rumble`, `Shake`, `Decal`, `Overlay`) are wired per row, plus semi-transparent **`<Slot> ↑`** pills for assets inherited from parent GameplayTags—click any inherited pill to jump straight into the parent asset.
-- **Direct Table Navigation**: Click **Open** on any row to open its owning DataTable asset, or toggle **PIE Debug Overlay** directly from the Hub toolbar.
+- **Direct Table Navigation & Find Tag Usages**: Click **Open** on any row to open its owning DataTable asset, or click **Usages** to open Unreal's **Reference Viewer** for that GameplayTag and locate every Blueprint, UMG Widget, or AnimMontage firing or listening to it.
 
-## Live Viewport Overlay (`Feedback.Debug`)
+## Live Trace Panel & Viewport Overlay (`Feedback.Debug`)
 
-Debug complex interactions live during gameplay without adding `Print String` nodes:
+Debug why a feedback played—or why it was blocked—without adding `Print String` nodes:
 
-- Run console command `Feedback.Debug 1` (or call `SetFeedbackDebugOverlayEnabled(true)` in Blueprint).
-- Also visible from the DataTable editor toolbar via **PIE Debug**.
-- Displays real-time triggered tags, resolved surface redirects, active loops, throttled anti-spam events, and registered `ListenForFeedbackTag` counts.
+- **Hub Live Trace Panel**: Enable **Live Trace** in the Hub toolbar during Play-In-Editor (PIE) to inspect the most recent 100 triggered, looping, stopped, or blocked events in real time, color-coded with the exact outcome reason:
+  - `Played` / `Played (Loop)` (Green)
+  - `Bind-Only` (Cyan)
+  - `Suppressed (FeedbackContextComponent)` (Orange/Red)
+  - `Throttled (Anti-Spam)` / `Culled (> MaxCullDistance)` / `Cycle Guard` / `System Disabled` (Orange/Red)
+- **Live Viewport Overlay**: Run console command `Feedback.Debug 1` (or call `SetFeedbackDebugOverlayEnabled(true)` in Blueprint, or toggle **PIE Debug** in the DataTable/Hub toolbars) to render live feedback triggers on-screen during gameplay.
 
 ## Project Settings (`Project Settings → Plugins → Feedback System`)
 
