@@ -14,10 +14,11 @@ Each row inside a **Feedback DataTable** represents one complete multi-sensory r
 | Property | Type | Purpose |
 | :--- | :--- | :--- |
 | `FeedbackTag` | `FGameplayTag` | Primary key (filtered under `Feedback.*`). Multiple tables are scanned automatically. |
-| `SurfaceRedirects` | `TMap<EPhysicalSurface, FGameplayTag>` | Optional surface routing table (e.g., `Wood` → `Feedback.Impact.Wood`, `Metal` → `Feedback.Impact.Metal`). |
+| `SurfaceRedirects` | `TMap<EPhysicalSurface, FGameplayTag>` | Optional surface routing table (e.g., `Wood` → `Feedback.Impact.Wood`, `Metal` → `Feedback.Impact.Metal`). Any slot left as `None`/empty on the redirected child row automatically inherits from the parent row. |
 | `AlsoTriggerTags` | `FGameplayTagContainer` | Secondary tags fired alongside this row (cycle-safe, max recursion depth 4). |
 | `StopFeedbackTags` | `FGameplayTagContainer` | Active looping feedbacks or spawned actors to stop before triggering this row. |
 | `bGlobalCameraAndHaptics` | `bool` | Sends camera shake and controller haptics to all local players within `GlobalCameraAndHapticsRadius`. |
+| `bInheritFromParentTags` | `bool` | Enabled by default: any empty (`None`) asset slot on a child tag (e.g., `Feedback.Combat.Hit.Boss`) or redirected surface row inherits automatically from its parent tag row (`Feedback.Combat.Hit`) without leaking routing rules (`SurfaceRedirects`, `AlsoTriggerTags`, `StopFeedbackTags`). Empty slots inheriting from a parent render an inline **`↑ Inherited`** indicator inside the DataTable Row Editor with **`Open Asset`**, **`Browse`**, and **`Parent Table`** jump buttons. |
 
 ## Built-in Sensory Slots
 

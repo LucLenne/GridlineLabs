@@ -37,7 +37,7 @@ Open the dedicated editor window via **Tools → Feedback System Hub** (or click
 
 - **Unified Row Browser**: Displays every row across all auto-discovered `Feedback DataTable` assets in one searchable table.
 - **Duplicate Tag Detection**: Highlights conflicting `FeedbackTag` keys across multiple tables with a bright `DUPLICATE` badge so audio/VFX teams never fight silent overrides.
-- **Color-Coded Slot Pills**: Instantly see which slots (`SFX`, `VFX`, `Actor`, `Haptic`, `Shake`, `Decal`, `Overlay`) are wired per row.
+- **Color-Coded Slot Pills & Clickable Inheritance**: Instantly see which local slots (`Audio`, `Niagara`, `Actor`, `Rumble`, `Shake`, `Decal`, `Overlay`) are wired per row, plus semi-transparent **`<Slot> ↑`** pills for assets inherited from parent GameplayTags—click any inherited pill to jump straight into the parent asset.
 - **Direct Table Navigation**: Click **Open** on any row to open its owning DataTable asset, or toggle **PIE Debug Overlay** directly from the Hub toolbar.
 
 ## Live Viewport Overlay (`Feedback.Debug`)
