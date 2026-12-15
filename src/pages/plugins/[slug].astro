@@ -129,6 +129,35 @@ const isAvailable = plugin.status === 'Available on Fab';
         </div>
       </div>
 
+      {
+        plugin.gallery && plugin.gallery.length > 0 && (
+          <div style="margin-bottom: 3rem;">
+            <span class="eyebrow">In-Editor Screenshots</span>
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Editor &amp; Diagnostics Showcase</h2>
+            <div class="gallery-grid">
+              {plugin.gallery.map((shot) => (
+                <figure class={`card gallery-card ${shot.fullWidth ? 'gallery-card-wide' : ''}`}>
+                  <a
+                    href={withBase(shot.src)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="gallery-media"
+                    title={`Open full-size screenshot: ${shot.title}`}
+                  >
+                    <img src={withBase(shot.src)} alt={`${shot.title} — ${shot.caption}`} loading="lazy" />
+                  </a>
+                  <figcaption class="gallery-caption">
+                    <span class="badge badge-cyan" style="margin-bottom: 0.5rem;">{shot.badge}</span>
+                    <h3>{shot.title}</h3>
+                    <p>{shot.caption}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
       <div class="grid-2" style="align-items: start;">
         <div>
           <span class="eyebrow">Technical Sheet</span>

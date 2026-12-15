@@ -1,13 +1,13 @@
 ---
 title: Interactive Demo Showcase
-description: How to open L_FeedbackShowcase inside the plugin Content folder, test all 5 interactive stations in PIE, and inspect DT_Feedback_Demo.
+description: How to open L_DemoFeedbackSystem inside the plugin Content folder, test all 5 interactive stations in PIE, and inspect DT_Feedback_Demo.
 plugin: feedback-system
 section: Getting Started
 order: 3
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
-**Feedback System** ships with a self-contained, zero-third-party-asset showcase level (**`L_FeedbackShowcase`**) designed so you can test every core workflow in Play-In-Editor (PIE) within seconds.
+**Feedback System** ships with a self-contained, zero-third-party-asset showcase level (**`L_DemoFeedbackSystem`**) designed so you can test every core workflow in Play-In-Editor (PIE) within seconds.
 
 ## 1. Locating the Demo Content
 
@@ -16,13 +16,13 @@ Because the demo assets live inside the plugin's own `Content` folder (`Plugins/
 1. Open the **Content Browser** (or **Content Drawer**).
 2. Click **Settings** (top-right gear icon) and enable **Show Plugin Content**.
 3. Navigate to **`Plugins → Feedback System Content → Demo`**.
-4. Open **`L_FeedbackShowcase`** and inspect **`DT_Feedback_Demo`**.
+4. Open **`L_DemoFeedbackSystem`** and inspect **`DT_Feedback_Demo`**.
 
-> **Opening in a Blank Project:** When testing inside a brand-new UE 5.7+ project, make sure **`PhysicalSurfaces`** in *Project Settings → Physics* defines `SurfaceType1 = Wood`, `SurfaceType2 = Metal`, and `SurfaceType3 = Snow`, and that `Feedback.Demo.*` GameplayTags are registered in *Project Settings → Gameplay Tags* (already configured if you inspect the included sample config).
+> **Opening in a Blank Project:** When testing inside a brand-new UE 5.7+ project, make sure **`PhysicalSurfaces`** in *Project Settings → Physics* defines `SurfaceType1 = Wood`, `SurfaceType2 = Metal`, and `SurfaceType3 = Glass`, and that `Feedback.Demo.*` GameplayTags are registered in *Project Settings → Gameplay Tags* (already configured if you inspect the included sample config).
 
 ## 2. Demo Controls (PIE)
 
-Press **Play (PIE)** inside `L_FeedbackShowcase`. The level uses `BP_DemoGameMode`, `BP_DemoPawn`, and `BP_DemoPlayerController`:
+Press **Play (PIE)** inside `L_DemoFeedbackSystem`. The level uses `BP_DemoGameMode`, `BP_DemoCharacter`, and `BP_DemoPlayerController`:
 
 | Input | Action |
 | :--- | :--- |
@@ -30,7 +30,7 @@ Press **Play (PIE)** inside `L_FeedbackShowcase`. The level uses `BP_DemoGameMod
 | **`Left Mouse Button`** | Camera line-trace interaction (Stations 1, 2, and 4) |
 | **Walk onto Pad** | Overlap trigger for continuous loop testing (Station 3) |
 | **`Tab`** | Toggle mouse cursor (`Game and UI` / `Game Only`) to click Station 5 HUD buttons |
-| **`F1`** | Toggle **`Feedback.Debug`** live viewport overlay (`SetFeedbackDebugOverlayEnabled`) |
+| **`Right Mouse Button`** | Toggle **`Feedback.Debug`** live viewport overlay (`SetFeedbackDebugOverlayEnabled`) |
 
 ## 3. Walkthrough of the 5 Interactive Stations
 
@@ -40,7 +40,7 @@ Press **Play (PIE)** inside `L_FeedbackShowcase`. The level uses `BP_DemoGameMod
 
 ### Station 2 — Physical Surface Redirects (`BP_SurfaceTarget`)
 - **Tag Fired:** `Feedback.Demo.Hit` via `PlayFeedbackFromHit`
-- **What It Demonstrates:** Three panels assign `PM_Wood`, `PM_Metal`, and `PM_Snow` physical materials. Clicking any panel fires the **exact same tag** (`Feedback.Demo.Hit`) with **zero `Switch on SurfaceType` nodes** in Blueprint—`SurfaceRedirects` inside `DT_Feedback_Demo` automatically resolves `Feedback.Demo.Hit.Wood`, `Feedback.Demo.Hit.Metal` (with `M_Overlay_Flash`), or `Feedback.Demo.Hit.Stone` / `Snow`.
+- **What It Demonstrates:** Three panels assign `PM_Wood`, `PM_Metal`, and `PM_Glass` physical materials. Clicking any panel fires the **exact same tag** (`Feedback.Demo.Hit`) with **zero `Switch on SurfaceType` nodes** in Blueprint—`SurfaceRedirects` inside `DT_Feedback_Demo` automatically resolves `Feedback.Demo.Hit.Wood`, `Feedback.Demo.Hit.Metal` (with `M_Overlay_Flash`), or `Feedback.Demo.Hit.Glass`.
 
 ### Station 3 — Looping & Live Parameter Updates (`BP_ChargePad`)
 - **Tag Fired:** `Feedback.Demo.Charge` via `StartLoopingFeedbackOnActor` / `UpdateLoopingFeedback` / `StopLoopingFeedback`
@@ -59,5 +59,7 @@ Press **Play (PIE)** inside `L_FeedbackShowcase`. The level uses `BP_DemoGameMod
 You can inspect and audit every row inside `DT_Feedback_Demo` directly from **Tools → Feedback System Hub**:
 
 1. Search `Feedback.Demo` in the Hub filter bar.
-2. Inspect the color-coded slot badges (`Audio`, `Niagara`, `Shake`, `Rumble`, `Decal`, `Overlay`, `Surfaces`) and confirm zero `DUPLICATE` tag warnings.
-3. Click **Open** on any row to jump directly to its source DataTable (`DT_Feedback_Demo`), or toggle **PIE Debug Overlay** to monitor events live in the viewport.
+2. Inspect the color-coded slot badges (`Audio`, `Niagara`, `Shake`, `Rumble`, `Decal`, `Overlay`, `Surfaces`, and inherited `Shake ↑` badges) and confirm zero `DUPLICATE` tag warnings.
+3. Click **Open** on any row to jump directly to its source DataTable (`DT_Feedback_Demo`), **Usages** to find Blueprint/asset references, or toggle **PIE Debug Overlay** (or press **Right Mouse Button** in PIE) to monitor events live in the viewport.
+
+![Feedback System Hub displaying DT_Feedback_Demo rows, slot badges, and inherited Shake ↑ indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.png)

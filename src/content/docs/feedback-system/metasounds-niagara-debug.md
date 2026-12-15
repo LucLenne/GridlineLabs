@@ -4,7 +4,7 @@ description: Automatic parameter contracts for MetaSounds and Niagara, Feedback 
 plugin: feedback-system
 section: Pipeline & Tooling
 order: 7
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 Because **Feedback System** follows *"The Feedback triggers — the Asset configures"*, parameter contracts between the subsystem and your audio/VFX graphs are completely automatic.
@@ -40,7 +40,11 @@ Open the dedicated editor window via **Tools → Feedback System Hub** (or click
 - **Automatic Validation (`Validate All`)**: Audits all project DataTables for missing `FeedbackTag` entries, cross-table duplicates, broken or moved soft asset paths, self-loops/mutual cycles in `SurfaceRedirects` or `AlsoTriggerTags`, and unindexed target tags—presenting a collapsible validation report with 1-click **Open** table links and **`ISSUE`** badges.
 - **Duplicate Tag Detection**: Highlights conflicting `FeedbackTag` keys across multiple tables with a bright `DUPLICATE` badge so audio/VFX teams never fight silent overrides.
 - **Color-Coded Slot Pills & Clickable Inheritance**: Instantly see which local slots (`Audio`, `Niagara`, `Actor`, `Rumble`, `Shake`, `Decal`, `Overlay`) are wired per row, plus semi-transparent **`<Slot> ↑`** pills for assets inherited from parent GameplayTags—click any inherited pill to jump straight into the parent asset.
-- **Direct Table Navigation & Find Tag Usages**: Click **Open** on any row to open its owning DataTable asset, or click **Usages** to open Unreal's **Reference Viewer** for that GameplayTag and locate every Blueprint, UMG Widget, or AnimMontage firing or listening to it.
+- **Direct Table Navigation & Find Tag Usages**: Click **Open** on any row to open its owning DataTable asset, or click **Usages** to choose **Find in Blueprints (Nodes & Pins)** (to locate every Blueprint, UMG Widget, or AnimBlueprint pin using the tag), **Reference Viewer (DataTables & Assets)** (to inspect DataTables, AnimMontages, and DataAssets), or **Open Both**.
+
+![Feedback System Hub unified row browser with slot badges and inherited indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.png)
+
+![Unreal Reference Viewer graph tracing a Feedback GameplayTag to Blueprints and DataTables](/GridlineLabs/images/plugins/feedback-system/usages-reference-viewer.jpg)
 
 ## Live Trace Panel & Viewport Overlay (`Feedback.Debug`)
 
@@ -52,6 +56,8 @@ Debug why a feedback played—or why it was blocked—without adding `Print Stri
   - `Suppressed (FeedbackContextComponent)` (Orange/Red)
   - `Throttled (Anti-Spam)` / `Culled (> MaxCullDistance)` / `Cycle Guard` / `System Disabled` (Orange/Red)
 - **Live Viewport Overlay**: Run console command `Feedback.Debug 1` (or call `SetFeedbackDebugOverlayEnabled(true)` in Blueprint, or toggle **PIE Debug** in the DataTable/Hub toolbars) to render live feedback triggers on-screen during gameplay.
+
+![Live PIE Feedback Trace log inside Feedback System Hub](/GridlineLabs/images/plugins/feedback-system/live-trace-pie.png)
 
 ## Project Settings (`Project Settings → Plugins → Feedback System`)
 

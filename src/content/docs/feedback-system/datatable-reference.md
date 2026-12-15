@@ -4,7 +4,7 @@ description: Complete breakdown of every sensory output slot, actor spawner, rou
 plugin: feedback-system
 section: Core Concepts
 order: 4
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 Each row inside a **Feedback DataTable** represents one complete multi-sensory response (`FFeedbackTableRow`) bound to a `FeedbackTag`. Every asset pointer uses `TSoftObjectPtr` to avoid forcing giant hard-reference load chains into memory at startup.
@@ -19,6 +19,8 @@ Each row inside a **Feedback DataTable** represents one complete multi-sensory r
 | `StopFeedbackTags` | `FGameplayTagContainer` | Active looping feedbacks or spawned actors to stop before triggering this row. |
 | `bGlobalCameraAndHaptics` | `bool` | Sends camera shake and controller haptics to all local players within `GlobalCameraAndHapticsRadius`. |
 | `bInheritFromParentTags` | `bool` | Enabled by default: any empty (`None`) asset slot on a child tag (e.g., `Feedback.Combat.Hit.Boss`) or redirected surface row inherits automatically from its parent tag row (`Feedback.Combat.Hit`) without leaking routing rules (`SurfaceRedirects`, `AlsoTriggerTags`, `StopFeedbackTags`). Empty slots inheriting from a parent render an inline **`↑ Inherited`** indicator inside the DataTable Row Editor with **`Open Asset`**, **`Browse`**, and **`Parent Table`** jump buttons. |
+
+![FFeedbackTableRow Details Customization in Unreal DataTable Editor](/GridlineLabs/images/plugins/feedback-system/datatable-row-editor.png)
 
 ## Built-in Sensory Slots
 
@@ -69,3 +71,5 @@ To eliminate repetitive asset wiring in large DataTables, empty (`None`) asset s
   - **`Browse`**: Syncs the Content Browser directly to the inherited parent asset.
   - **`Parent Table`**: Opens the DataTable asset that owns the parent row.
 - **Feedback System Hub (`<Slot> ↑` Pills)**: Inherited slots render as semi-transparent **`Audio ↑`**, **`Shake ↑`** pills next to local slots—click any inherited pill in the Hub to jump straight into the parent asset.
+
+![Inherited Shake ↑ badges and Open/Usages buttons in Feedback System Hub](/GridlineLabs/images/plugins/feedback-system/hub-inheritance-usages.png)

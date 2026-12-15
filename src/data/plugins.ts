@@ -4,6 +4,14 @@ export interface PluginQuickLink {
   external?: boolean;
 }
 
+export interface PluginScreenshot {
+  src: string;
+  title: string;
+  caption: string;
+  badge: string;
+  fullWidth?: boolean;
+}
+
 export interface PluginItem {
   slug: string;
   name: string;
@@ -20,6 +28,7 @@ export interface PluginItem {
   summary: string;
   banner?: string;
   icon?: string;
+  gallery?: PluginScreenshot[];
   fabUrl?: string;
   docsEntry?: string;
   quickLinks: PluginQuickLink[];
@@ -44,8 +53,8 @@ export const PLUGINS: PluginItem[] = [
     engineSupport: 'Unreal Engine 5.7+',
     platforms: 'Windows, Mac, Linux, Consoles',
     pricing: {
-      personal: '$17',
-      professional: '$48'
+      personal: '$24.99',
+      professional: '$79.99'
     },
     tagline:
       'Tag-driven DataTable router that decouples gameplay code from audio, VFX, haptics, camera shakes, and custom Blueprints.',
@@ -53,6 +62,46 @@ export const PLUGINS: PluginItem[] = [
       'Feedback System centralizes every audio-visual and tactile response in Unreal Engine 5 into designer-friendly DataTables keyed by GameplayTags. Call one lightweight Trigger node from C++, Blueprint, or AnimNotifies, and let sound designers and VFX artists author MetaSounds, Niagara graphs, DualSense haptics, decals, and custom Blueprints independently.',
     banner: '/images/plugins/feedback-system/banner.jpg',
     icon: '/images/plugins/feedback-system/icon.png',
+    gallery: [
+      {
+        src: '/images/plugins/feedback-system/hub-overview.png',
+        badge: 'Feedback System Hub',
+        title: 'Unified Project Row Browser & Slot Badges',
+        caption:
+          'Inspect every Feedback DataTable across your project in one searchable hub with color-coded active slots (Audio, Niagara, Rumble, Shake, Decal, Overlay) and inherited parent pills.',
+        fullWidth: true
+      },
+      {
+        src: '/images/plugins/feedback-system/hub-inheritance-usages.png',
+        badge: 'Inheritance & Usages',
+        title: 'Clickable Parent Inheritance & Usage Lookup',
+        caption:
+          'Child surface tags (Hit.Glass, Hit.Metal) automatically inherit missing Camera Shake slots from Feedback.Demo.Hit (Shake ↑) while keeping Open and Usages navigation one click away.',
+        fullWidth: true
+      },
+      {
+        src: '/images/plugins/feedback-system/datatable-row-editor.png',
+        badge: 'DataTable Row Editor',
+        title: 'Structured FFeedbackTableRow & Surface Redirects',
+        caption:
+          'Cleanly grouped sensory sections (Audio & VFX, Haptics, Camera & Rendering, Routing & Composition) with per-surface tag routing (Glass, Metal, Wood) and inheritance opt-out control.'
+      },
+      {
+        src: '/images/plugins/feedback-system/usages-reference-viewer.jpg',
+        badge: 'Tag Usages & References',
+        title: 'Instant GameplayTag Dependency Graph',
+        caption:
+          'Trace every DataTable row, Blueprint, Widget, or AnimMontage referencing a specific Feedback GameplayTag via Reference Viewer and Find in Blueprints.'
+      },
+      {
+        src: '/images/plugins/feedback-system/live-trace-pie.png',
+        badge: 'Live PIE Trace',
+        title: 'Real-Time Play-In-Editor Execution Trace',
+        caption:
+          'Monitor every TRIGGER, LOOP START, LOOP STOP, and BLOCKED event live with surface resolution, spawned asset names, and active listener counts without adding Print String nodes.',
+        fullWidth: true
+      }
+    ],
     fabUrl: 'https://www.fab.com/',
     docsEntry: '/docs/feedback-system/overview/',
     quickLinks: [
@@ -94,7 +143,7 @@ export const PLUGINS: PluginItem[] = [
       {
         title: 'Feedback System Hub, Validation & Live Trace',
         detail:
-          'Audit every DataTable with Missing Audio/VFX filters, Validate All checks, Usages Reference Viewer links, clickable parent-inheritance jump buttons, PreloadFeedbackCategory streaming, and the Live Trace PIE diagnostic log.'
+          'Audit every DataTable with Missing Audio/VFX filters, Validate All checks, Usages (Find in Blueprints & Reference Viewer) links, clickable parent-inheritance jump buttons, PreloadFeedbackCategory streaming, and the Live Trace PIE diagnostic log.'
       }
     ],
     specs: [
