@@ -62,4 +62,4 @@ You can inspect and audit every row inside `DT_Feedback_Demo` directly from **To
 2. Inspect the color-coded slot badges (`Audio`, `Niagara`, `Shake`, `Rumble`, `Decal`, `Overlay`, `Surfaces`, and inherited `Shake ↑` badges) and confirm zero `DUPLICATE` tag warnings.
 3. Click **Open** on any row to jump directly to its source DataTable (`DT_Feedback_Demo`), **Usages** to find Blueprint/asset references, or toggle **PIE Debug Overlay** (or press **Right Mouse Button** in PIE) to monitor events live in the viewport.
 
-![Feedback System Hub displaying DT_Feedback_Demo rows, slot badges, and inherited Shake ↑ indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.png)
+![Feedback System Hub displaying DT_Feedback_Demo rows, slot badges, and inherited Shake ↑ indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.jpg)

@@ -42,7 +42,7 @@ Open the dedicated editor window via **Tools → Feedback System Hub** (or click
 - **Color-Coded Slot Pills & Clickable Inheritance**: Instantly see which local slots (`Audio`, `Niagara`, `Actor`, `Rumble`, `Shake`, `Decal`, `Overlay`) are wired per row, plus semi-transparent **`<Slot> ↑`** pills for assets inherited from parent GameplayTags—click any inherited pill to jump straight into the parent asset.
 - **Direct Table Navigation & Find Tag Usages**: Click **Open** on any row to open its owning DataTable asset, or click **Usages** to choose **Find in Blueprints (Nodes & Pins)** (to locate every Blueprint, UMG Widget, or AnimBlueprint pin using the tag), **Reference Viewer (DataTables & Assets)** (to inspect DataTables, AnimMontages, and DataAssets), or **Open Both**.
 
-![Feedback System Hub unified row browser with slot badges and inherited indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.png)
+![Feedback System Hub unified row browser with slot badges and inherited indicators](/GridlineLabs/images/plugins/feedback-system/hub-overview.jpg)
 
 ![Unreal Reference Viewer graph tracing a Feedback GameplayTag to Blueprints and DataTables](/GridlineLabs/images/plugins/feedback-system/usages-reference-viewer.jpg)
 
@@ -57,7 +57,7 @@ Debug why a feedback played—or why it was blocked—without adding `Print Stri
   - `Throttled (Anti-Spam)` / `Culled (> MaxCullDistance)` / `Cycle Guard` / `System Disabled` (Orange/Red)
 - **Live Viewport Overlay**: Run console command `Feedback.Debug 1` (or call `SetFeedbackDebugOverlayEnabled(true)` in Blueprint, or toggle **PIE Debug** in the DataTable/Hub toolbars) to render live feedback triggers on-screen during gameplay.
 
-![Live PIE Feedback Trace log inside Feedback System Hub](/GridlineLabs/images/plugins/feedback-system/live-trace-pie.png)
+![Live PIE Feedback Trace log inside Feedback System Hub](/GridlineLabs/images/plugins/feedback-system/live-trace-pie.jpg)
 
 ## Project Settings (`Project Settings → Plugins → Feedback System`)
 

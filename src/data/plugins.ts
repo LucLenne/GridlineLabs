@@ -64,7 +64,7 @@ export const PLUGINS: PluginItem[] = [
     icon: '/images/plugins/feedback-system/icon.png',
     gallery: [
       {
-        src: '/images/plugins/feedback-system/hub-overview.png',
+        src: '/images/plugins/feedback-system/hub-overview.jpg',
         badge: 'Feedback System Hub',
         title: 'Unified Project Row Browser & Slot Badges',
         caption:
@@ -72,15 +72,14 @@ export const PLUGINS: PluginItem[] = [
         fullWidth: true
       },
       {
-        src: '/images/plugins/feedback-system/hub-inheritance-usages.png',
+        src: '/images/plugins/feedback-system/hub-inheritance-usages.jpg',
         badge: 'Inheritance & Usages',
         title: 'Clickable Parent Inheritance & Usage Lookup',
         caption:
-          'Child surface tags (Hit.Glass, Hit.Metal) automatically inherit missing Camera Shake slots from Feedback.Demo.Hit (Shake ↑) while keeping Open and Usages navigation one click away.',
-        fullWidth: true
+          'Child surface tags (Hit.Glass, Hit.Metal) automatically inherit missing Camera Shake slots from Feedback.Demo.Hit (Shake ↑) while keeping Open and Usages navigation one click away.'
       },
       {
-        src: '/images/plugins/feedback-system/datatable-row-editor.png',
+        src: '/images/plugins/feedback-system/datatable-row-editor.jpg',
         badge: 'DataTable Row Editor',
         title: 'Structured FFeedbackTableRow & Surface Redirects',
         caption:
@@ -94,12 +93,11 @@ export const PLUGINS: PluginItem[] = [
           'Trace every DataTable row, Blueprint, Widget, or AnimMontage referencing a specific Feedback GameplayTag via Reference Viewer and Find in Blueprints.'
       },
       {
-        src: '/images/plugins/feedback-system/live-trace-pie.png',
+        src: '/images/plugins/feedback-system/live-trace-pie.jpg',
         badge: 'Live PIE Trace',
         title: 'Real-Time Play-In-Editor Execution Trace',
         caption:
-          'Monitor every TRIGGER, LOOP START, LOOP STOP, and BLOCKED event live with surface resolution, spawned asset names, and active listener counts without adding Print String nodes.',
-        fullWidth: true
+          'Monitor every TRIGGER, LOOP START, LOOP STOP, and BLOCKED event live with surface resolution, spawned asset names, and active listener counts without adding Print String nodes.'
       }
     ],
     fabUrl: 'https://www.fab.com/',
